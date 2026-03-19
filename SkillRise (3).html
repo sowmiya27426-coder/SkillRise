@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillRise — Build Real Skills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN SYSTEM — SkillRise Dark
+   Aesthetic: Electric dark — like a student's late-night flow state
+   Fonts: Bebas Neue (display) + Plus Jakarta Sans (body)
+============================================================ */
+:root {
+  --bg:       #080b14;
+  --bg2:      #0d1120;
+  --bg3:      #121929;
+  --surface:  #161d2e;
+  --surface2: #1c2540;
+  --border:   rgba(255,255,255,0.07);
+  --border2:  rgba(255,255,255,0.12);
+  --text:     #e8eaf2;
+  --muted:    #7b82a0;
+  --dim:      #3d4461;
+  --blue:     #3b7eff;
+  --blue-lt:  #6fa3ff;
+  --violet:   #7c4dff;
+  --violet-lt:#a87cff;
+  --lime:     #c5f135;
+  --lime-dk:  #9bbf20;
+  --pink:     #ff4d8d;
+  --cyan:     #00d4c8;
+  --amber:    #ffb800;
+  --r: 14px;
+  --r-sm: 8px;
+  --r-lg: 20px;
+  --nav-h: 64px;
+  --ease: cubic-bezier(.22,.68,0,1.2);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit}
+img{max-width:100%}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--violet);border-radius:4px}
+
+/* ============================================================
+   NAV
+============================================================ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(16px,5vw,64px);
+  background:rgba(8,11,20,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.7rem;letter-spacing:1px;
+  background:linear-gradient(90deg,var(--blue),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.logo span{color:var(--lime);-webkit-text-fill-color:var(--lime)}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{
+  font-size:.82rem;font-weight:600;color:var(--muted);letter-spacing:.3px;
+  padding:6px 14px;border-radius:50px;transition:all .2s;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--surface2)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.btn-nav{
+  font-size:.82rem;font-weight:700;
+  padding:9px 22px;border-radius:50px;border:none;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  color:#fff;transition:opacity .2s,transform .2s;
+}
+.btn-nav:hover{opacity:.9;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+
+/* Mobile Nav */
+.mob-nav{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;z-index:199;
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:16px clamp(16px,5vw,64px);
+}
+.mob-nav.open{display:block}
+.mob-nav a{
+  display:block;padding:13px 0;font-weight:600;color:var(--muted);
+  border-bottom:1px solid var(--border);transition:color .2s;
+}
+.mob-nav a:last-child{border-bottom:none}
+.mob-nav a:hover{color:var(--text)}
+
+/* ============================================================
+   PAGE SYSTEM
+============================================================ */
+.page{display:none;padding-top:var(--nav-h)}
+.page.active{display:block}
+
+/* ============================================================
+   LAYOUT UTILS
+============================================================ */
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,5vw,64px)}
+.sec{padding:96px 0}
+.sec-sm{padding:64px 0}
+
+/* ── TYPE ── */
+h1,h2,h3,h4{font-family:'Bebas Neue',sans-serif;line-height:1.05;letter-spacing:.5px}
+h1{font-size:clamp(3rem,8vw,7rem)}
+h2{font-size:clamp(2.2rem,5vw,4rem)}
+h3{font-size:clamp(1.2rem,2.5vw,1.6rem);font-family:'Plus Jakarta Sans',sans-serif;font-weight:800}
+p{color:var(--muted);line-height:1.75}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.73rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--lime);margin-bottom:14px;
+}
+.eyebrow::before{content:'';width:20px;height:2px;background:var(--lime);border-radius:2px}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 30px;border-radius:50px;font-weight:700;font-size:.9rem;
+  border:none;cursor:pointer;transition:all .25s var(--ease);letter-spacing:.2px;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  color:#fff;box-shadow:0 8px 32px rgba(59,126,255,.3);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(59,126,255,.45)}
+.btn-lime{
+  background:var(--lime);color:#080b14;
+  box-shadow:0 8px 32px rgba(197,241,53,.25);
+}
+.btn-lime:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(197,241,53,.4)}
+.btn-ghost{
+  background:transparent;color:var(--text);
+  border:1.5px solid var(--border2);
+}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue-lt);background:rgba(59,126,255,.06)}
+.btn-sm{padding:9px 20px;font-size:.8rem}
+
+/* ── CARDS ── */
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  transition:transform .3s var(--ease),border-color .3s,box-shadow .3s;
+}
+.card:hover{transform:translateY(-6px);border-color:var(--border2);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+
+/* ── BADGE ── */
+.badge{
+  display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.5px;
+  padding:3px 10px;border-radius:50px;
+}
+.b-blue{background:rgba(59,126,255,.15);color:var(--blue-lt)}
+.b-violet{background:rgba(124,77,255,.15);color:var(--violet-lt)}
+.b-lime{background:rgba(197,241,53,.12);color:var(--lime)}
+.b-pink{background:rgba(255,77,141,.15);color:var(--pink)}
+.b-cyan{background:rgba(0,212,200,.12);color:var(--cyan)}
+.b-amber{background:rgba(255,184,0,.12);color:var(--amber)}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+
+/* ── TAGS ── */
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* ============================================================
+   GLOW ORBS (decorative)
+============================================================ */
+.orb{
+  position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;
+}
+.orb-blue{background:rgba(59,126,255,.18)}
+.orb-violet{background:rgba(124,77,255,.15)}
+.orb-lime{background:rgba(197,241,53,.08)}
+
+/* ============================================================
+   PAGE 1 — HOME
+============================================================ */
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;
+  min-height:calc(100vh - var(--nav-h));
+  display:flex;align-items:center;
+  padding:80px clamp(16px,5vw,64px);
+}
+.hero-bg-grid{
+  position:absolute;inset:0;z-index:0;
+  background-image:
+    linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 40%,black 0%,transparent 100%);
+}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.hero h1{
+  margin-bottom:22px;
+  background:linear-gradient(135deg,#fff 0%,#c0cbff 60%,var(--violet-lt) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,var(--lime),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{font-size:1.1rem;max-width:520px;margin-bottom:36px;color:#9aa3c2}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:56px}
+.hero-stats{
+  display:flex;gap:36px;flex-wrap:wrap;
+  padding-top:36px;border-top:1px solid var(--border);
+}
+.hero-stat .n{
+  font-family:'Bebas Neue',sans-serif;font-size:2.4rem;letter-spacing:1px;
+  background:linear-gradient(135deg,var(--text),var(--muted));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-stat .l{font-size:.78rem;color:var(--dim);font-weight:600;letter-spacing:.5px}
+
+/* Floating cards on hero right */
+.hero-right{
+  position:absolute;right:clamp(16px,8vw,100px);top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:14px;width:230px;z-index:1;
+}
+.fc{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:16px;animation:floatY 5s ease-in-out infinite;
+}
+.fc:nth-child(2){animation-delay:1.2s}
+.fc:nth-child(3){animation-delay:2.4s}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.fc-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fc-icon{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;
+}
+.fc-title{font-weight:700;font-size:.85rem}
+.fc-sub{font-size:.72rem;color:var(--muted)}
+.score-bar{height:4px;background:var(--bg3);border-radius:4px;overflow:hidden;margin-top:8px}
+.score-fill{height:100%;border-radius:4px;transition:width 1s}
+
+/* TRENDING SKILLS */
+.skill-scroll{
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;
+}
+.skill-pill{
+  display:flex;align-items:center;gap:8px;
+  background:var(--surface);border:1px solid var(--border);
+  padding:10px 18px;border-radius:50px;font-size:.85rem;font-weight:600;
+  cursor:pointer;transition:all .25s;
+}
+.skill-pill:hover{border-color:var(--blue);color:var(--blue-lt);transform:translateY(-2px);background:rgba(59,126,255,.06)}
+
+/* STORIES */
+.story-card{padding:28px;display:flex;flex-direction:column;gap:16px}
+.story-stars{color:var(--amber);font-size:.85rem}
+.story-quote{font-size:.88rem;line-height:1.75;color:#9aa3c2;font-style:italic}
+.story-person{display:flex;align-items:center;gap:12px}
+.story-avatar{
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:1rem;color:#fff;
+}
+.story-name{font-weight:700;font-size:.88rem}
+.story-role{font-size:.75rem;color:var(--muted)}
+
+/* FREE CHALLENGE */
+.challenge-cta{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0e1a3f,#1a0d3f);
+  border:1px solid rgba(124,77,255,.3);
+  border-radius:var(--r-lg);padding:64px;text-align:center;
+}
+.challenge-cta h2{color:var(--text);margin-bottom:14px}
+.challenge-cta p{max-width:500px;margin:0 auto 28px;font-size:1rem}
+.challenge-cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ============================================================
+   PAGE 2 — DISCOVER
+============================================================ */
+.quiz-wrap{
+  max-width:680px;margin:0 auto;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:clamp(24px,5vw,48px);
+}
+.quiz-prog-bar{height:4px;background:var(--surface2);border-radius:4px;margin-bottom:28px;overflow:hidden}
+.quiz-prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--violet));border-radius:4px;transition:width .4s var(--ease)}
+.quiz-step{display:none}
+.quiz-step.active{display:block}
+.quiz-q-label{font-size:.73rem;font-weight:700;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+.quiz-q{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;margin-bottom:24px;letter-spacing:.5px;color:var(--text)}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.quiz-opt{
+  display:flex;align-items:center;gap:12px;
+  background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);
+  padding:14px 16px;font-size:.87rem;font-weight:600;
+  cursor:pointer;transition:all .2s;text-align:left;color:var(--text);
+}
+.quiz-opt:hover{border-color:var(--blue);background:rgba(59,126,255,.06);color:var(--blue-lt)}
+.quiz-opt.sel{border-color:var(--violet);background:rgba(124,77,255,.1);color:var(--violet-lt)}
+.quiz-opt-icon{font-size:1.3rem;flex-shrink:0}
+
+/* RESULTS */
+.reco-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:28px}
+.reco-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:22px;text-align:center;transition:all .3s var(--ease);
+}
+.reco-card:hover{border-color:var(--violet);transform:translateY(-5px)}
+.reco-icon{font-size:2.2rem;margin-bottom:10px}
+.reco-match{font-size:.72rem;font-weight:700;color:var(--lime);margin-bottom:6px;letter-spacing:.5px}
+.reco-name{font-weight:800;font-size:.95rem;margin-bottom:6px}
+.reco-desc{font-size:.78rem;color:var(--muted);margin-bottom:14px}
+
+/* AI BOX */
+.ai-box{
+  background:linear-gradient(135deg,#0a1525,#110e2e);
+  border:1px solid rgba(124,77,255,.25);border-radius:var(--r-lg);
+  padding:32px;margin-top:40px;
+}
+.ai-header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.ai-header h3{font-size:1rem;margin-bottom:0}
+.ai-pulse{
+  width:10px;height:10px;background:var(--cyan);border-radius:50%;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.ai-suggestions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.ai-item{
+  display:flex;align-items:flex-start;gap:10px;
+  background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:12px 14px;font-size:.85rem;color:#9aa3c2;line-height:1.6;
+}
+.ai-item::before{
+  content:'▸';color:var(--cyan);font-size:.9rem;flex-shrink:0;margin-top:1px;
+}
+
+/* ============================================================
+   PAGE 3 — LEARNING HUB
+============================================================ */
+.score-banner{
+  background:linear-gradient(135deg,var(--surface),var(--surface2));
+  border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:28px 32px;display:flex;align-items:center;gap:24px;
+  margin-bottom:36px;flex-wrap:wrap;
+}
+.score-ring-wrap{position:relative;width:96px;height:96px;flex-shrink:0}
+.score-ring{width:100%;height:100%}
+.score-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.score-num{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:1px;background:linear-gradient(135deg,var(--blue),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.score-label{font-size:.6rem;color:var(--muted);font-weight:700;letter-spacing:.5px}
+.score-bars{flex:1;min-width:200px}
+.score-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:.8rem}
+.score-row-label{width:120px;color:var(--muted);flex-shrink:0}
+.score-row-bar{flex:1;height:5px;background:var(--bg3);border-radius:5px;overflow:hidden}
+.score-row-fill{height:100%;border-radius:5px}
+.score-row-val{font-weight:700;font-size:.78rem;min-width:32px;text-align:right}
+
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filt{
+  background:var(--surface);border:1.5px solid var(--border);border-radius:50px;
+  padding:7px 18px;font-size:.8rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .2s;
+}
+.filt.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.filt:hover:not(.on){border-color:var(--blue-lt);color:var(--blue-lt)}
+
+.learn-card{padding:22px;display:flex;flex-direction:column;gap:0}
+.learn-thumb{
+  height:110px;border-radius:10px;margin-bottom:16px;
+  display:flex;align-items:center;justify-content:center;font-size:2.8rem;
+  position:relative;overflow:hidden;
+}
+.learn-thumb::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.05),transparent);
+}
+.learn-meta{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.learn-title{font-weight:800;font-size:.95rem;margin-bottom:6px;color:var(--text)}
+.learn-desc{font-size:.8rem;line-height:1.65;margin-bottom:14px}
+.learn-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.pts-pill{
+  display:flex;align-items:center;gap:5px;
+  background:rgba(197,241,53,.1);border-radius:50px;padding:4px 10px;
+  font-size:.75rem;font-weight:700;color:var(--lime);
+}
+.prog-bar{height:3px;background:var(--bg3);border-radius:3px;margin-top:12px}
+.prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--violet))}
+
+/* ============================================================
+   PAGE 4 — PRACTICE
+============================================================ */
+.prac-header{
+  background:linear-gradient(135deg,#080f28,#130826);
+  border:1px solid rgba(59,126,255,.2);border-radius:var(--r-lg);
+  padding:40px;margin-bottom:36px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+}
+.prac-header h2{color:var(--text);font-size:clamp(1.8rem,4vw,3rem)}
+.prac-header p{color:var(--muted);max-width:460px}
+.streak-row{display:flex;gap:14px;flex-wrap:wrap}
+.streak-box{
+  background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:var(--r);
+  padding:16px 22px;text-align:center;
+}
+.streak-n{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:1px}
+.streak-l{font-size:.7rem;color:var(--muted);font-weight:600;letter-spacing:.5px}
+
+.diff-easy{background:rgba(0,212,200,.12);color:var(--cyan)}
+.diff-med{background:rgba(255,184,0,.12);color:var(--amber)}
+.diff-hard{background:rgba(255,77,141,.15);color:var(--pink)}
+
+.chal-card{padding:24px;display:flex;flex-direction:column}
+.chal-card h3{font-size:.95rem;margin:10px 0 8px}
+.chal-desc{font-size:.8rem;line-height:1.65;margin-bottom:14px;flex:1}
+.chal-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.timer-tag{
+  display:flex;align-items:center;gap:5px;
+  font-size:.75rem;font-weight:700;color:var(--muted);
+}
+.pts-tag{
+  font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.5px;
+  background:linear-gradient(90deg,var(--lime),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* WEEK PROJECT */
+.proj-card{
+  padding:28px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;
+}
+.proj-icon-box{
+  width:56px;height:56px;border-radius:14px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;
+}
+
+/* MOCK INTERVIEW */
+.mock-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;
+}
+.mock-q{
+  display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;font-weight:700;font-size:.95rem;
+}
+.q-num{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;color:#fff;
+}
+.mock-ta{
+  width:100%;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r-sm);
+  padding:13px 16px;color:var(--text);font-size:.87rem;resize:vertical;min-height:88px;outline:none;
+  transition:border .2s;
+}
+.mock-ta:focus{border-color:var(--violet)}
+
+/* ============================================================
+   PAGE 5 — PORTFOLIO
+============================================================ */
+.upload-zone{
+  border:2px dashed rgba(124,77,255,.3);border-radius:var(--r-lg);
+  padding:56px;text-align:center;cursor:pointer;
+  transition:all .25s;background:rgba(124,77,255,.03);margin-bottom:40px;
+}
+.upload-zone:hover{border-color:var(--violet);background:rgba(124,77,255,.06)}
+.upload-icon{font-size:3rem;margin-bottom:12px}
+.upload-zone h3{margin-bottom:6px;font-size:1.1rem}
+.upload-zone p{font-size:.85rem;margin-bottom:18px}
+
+.port-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.port-item{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  overflow:hidden;cursor:pointer;
+  transition:transform .3s var(--ease),border-color .3s,box-shadow .3s;position:relative;
+}
+.port-item:hover{transform:translateY(-6px);border-color:var(--border2);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.port-thumb{
+  height:180px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;
+  position:relative;overflow:hidden;
+}
+.port-overlay{
+  position:absolute;inset:0;background:rgba(124,77,255,.85);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  opacity:0;transition:opacity .25s;color:#fff;font-size:.85rem;font-weight:600;
+}
+.port-item:hover .port-overlay{opacity:1}
+.port-info{padding:16px}
+.port-title{font-weight:800;font-size:.9rem;margin-bottom:6px}
+
+.port-add{
+  background:transparent;border:2px dashed var(--border);border-radius:var(--r-lg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:260px;cursor:pointer;gap:8px;
+  transition:border-color .2s;
+}
+.port-add:hover{border-color:var(--violet)}
+.port-add-icon{font-size:2rem;color:var(--dim)}
+.port-add p{color:var(--dim);font-size:.82rem}
+
+/* ============================================================
+   PAGE 6 — OPPORTUNITIES
+============================================================ */
+.opp-card{
+  padding:22px 24px;display:flex;gap:18px;align-items:flex-start;
+  flex-wrap:wrap;
+}
+.opp-logo{
+  width:50px;height:50px;border-radius:12px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  background:var(--surface2);border:1px solid var(--border);
+}
+.opp-info{flex:1;min-width:160px}
+.opp-title{font-weight:800;font-size:.95rem;margin-bottom:3px;color:var(--text)}
+.opp-company{font-size:.8rem;color:var(--muted);margin-bottom:10px}
+.opp-tags{display:flex;gap:6px;flex-wrap:wrap}
+.opp-right{text-align:right;flex-shrink:0}
+.opp-pay{
+  font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.5px;
+  color:var(--lime);margin-bottom:6px;
+}
+
+/* ============================================================
+   PAGE 7 — COMMUNITY
+============================================================ */
+.comm-hero{
+  background:linear-gradient(135deg,#0b1225,#160b2e);
+  border:1px solid rgba(59,126,255,.15);border-radius:var(--r-lg);
+  padding:clamp(32px,6vw,64px);text-align:center;margin-bottom:48px;
+}
+.comm-hero h2{color:var(--text);margin-bottom:10px}
+.comm-hero p{max-width:500px;margin:0 auto 24px;font-size:.95rem}
+
+.disc-card{
+  padding:20px;display:flex;gap:14px;
+  cursor:pointer;transition:border-color .2s,background .2s;
+  margin-bottom:14px;
+}
+.disc-card:hover{border-color:var(--blue);background:rgba(59,126,255,.03)}
+.disc-avatar{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#fff;
+}
+.disc-body{flex:1}
+.disc-title{font-weight:700;font-size:.9rem;margin-bottom:4px;color:var(--text)}
+.disc-excerpt{font-size:.8rem;color:var(--muted);margin-bottom:8px;line-height:1.6}
+.disc-meta{display:flex;gap:14px;font-size:.73rem;color:var(--dim)}
+
+.collab-card{padding:20px;margin-bottom:12px}
+.collab-title{font-weight:800;font-size:.9rem;margin-bottom:6px;color:var(--text)}
+.collab-desc{font-size:.8rem;color:var(--muted);margin-bottom:12px;line-height:1.6}
+.collab-avatars{display:flex;margin-bottom:12px}
+.collab-av{
+  width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:#fff;
+  margin-left:-8px;
+}
+.collab-av:first-child{margin-left:0}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:clamp(40px,6vw,72px) clamp(16px,5vw,64px) clamp(20px,3vw,36px);
+}
+.footer-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;
+}
+.footer-brand .logo{display:block;margin-bottom:12px;font-size:1.5rem}
+.footer-brand p{font-size:.82rem;line-height:1.8;max-width:240px}
+.footer-col h4{
+  font-weight:800;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;
+  color:var(--text);margin-bottom:16px;
+}
+.footer-col a{display:block;font-size:.82rem;color:var(--dim);margin-bottom:9px;transition:color .2s}
+.footer-col a:hover{color:var(--blue-lt)}
+.footer-bottom{
+  max-width:1200px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  border-top:1px solid var(--border);padding-top:20px;
+  font-size:.78rem;color:var(--dim);
+}
+
+/* ============================================================
+   SECTION HEADER
+============================================================ */
+.sec-head{margin-bottom:48px}
+.sec-head h2{margin-bottom:10px}
+.sec-head p{max-width:520px}
+
+/* ============================================================
+   ANIMATIONS / ENTRANCE
+============================================================ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.page.active .hero-content{animation:fadeUp .7s var(--ease) both}
+.page.active .hero-right{animation:fadeUp .8s .2s var(--ease) both}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media(max-width:1000px){
+  .hero-right{display:none}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:680px){
+  .nav-links,.nav-right{display:none}
+  .hamburger{display:flex}
+  .g2,.g3{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .quiz-opts{grid-template-columns:1fr}
+  .reco-grid{grid-template-columns:1fr 1fr}
+  .hero-stats{gap:20px}
+  .challenge-cta{padding:36px 24px}
+  .footer-grid{grid-template-columns:1fr}
+  .score-banner{flex-direction:column}
+  .prac-header{flex-direction:column}
+  .opp-card{flex-direction:column}
+}
+@media(max-width:420px){
+  .g4{grid-template-columns:1fr}
+  .reco-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+  NAV
+═══════════════════════════════════════ -->
+<nav>
+  <a class="logo" href="#" onclick="goto('home')">Skill<span>Rise</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="goto('home')" id="nl-home" class="active">Home</a></li>
+    <li><a href="#" onclick="goto('discover')" id="nl-discover">Discover</a></li>
+    <li><a href="#" onclick="goto('hub')" id="nl-hub">Learning Hub</a></li>
+    <li><a href="#" onclick="goto('practice')" id="nl-practice">Practice</a></li>
+    <li><a href="#" onclick="goto('portfolio')" id="nl-portfolio">Portfolio</a></li>
+    <li><a href="#" onclick="goto('opps')" id="nl-opps">Opportunities</a></li>
+    <li><a href="#" onclick="goto('community')" id="nl-community">Community</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-nav" onclick="goto('discover')">Get Started →</button>
+  </div>
+  <button class="hamburger" onclick="toggleMob()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mob-nav" id="mobNav">
+  <a href="#" onclick="goto('home');toggleMob()">🏠 Home</a>
+  <a href="#" onclick="goto('discover');toggleMob()">🔍 Discover Skills</a>
+  <a href="#" onclick="goto('hub');toggleMob()">📚 Learning Hub</a>
+  <a href="#" onclick="goto('practice');toggleMob()">⚡ Practice Zone</a>
+  <a href="#" onclick="goto('portfolio');toggleMob()">🗂 Portfolio</a>
+  <a href="#" onclick="goto('opps');toggleMob()">💼 Opportunities</a>
+  <a href="#" onclick="goto('community');toggleMob()">👥 Community</a>
+</div>
+
+<!-- ═══════════════════════════════════════
+  PAGE: HOME
+═══════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="orb orb-blue" style="width:500px;height:500px;top:-100px;right:20%;opacity:.5"></div>
+    <div class="orb orb-violet" style="width:400px;height:400px;bottom:-80px;left:10%;opacity:.4"></div>
+
+    <div class="hero-content">
+      <div class="eyebrow">India's #1 Skill Platform</div>
+      <h1>Stop Studying<br>for Marks. Start<br><em>Building Skills.</em></h1>
+      <p class="hero-sub">Learn, Practice, and Get Real Opportunities. Build a portfolio, earn your Skill Score, and land your first real gig — before graduation.</p>
+      <div class="hero-btns">
+        <button class="btn btn-lime" onclick="goto('discover')">Start Your Journey ↗</button>
+        <button class="btn btn-ghost" onclick="goto('hub')">Explore Skills</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="n">42K+</div><div class="l">Active Students</div></div>
+        <div class="hero-stat"><div class="n">120+</div><div class="l">Skill Tracks</div></div>
+        <div class="hero-stat"><div class="n">8.5K</div><div class="l">Jobs Placed</div></div>
+        <div class="hero-stat"><div class="n">94%</div><div class="l">Satisfaction Rate</div></div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="fc">
+        <div class="fc-top">
+          <div class="fc-icon" style="background:rgba(59,126,255,.15)">🎨</div>
+          <div><div class="fc-title">Design</div><div class="fc-sub">Skill Score</div></div>
+        </div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:1px;background:linear-gradient(90deg,var(--blue),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">740</div>
+        <div class="score-bar"><div class="score-fill" style="width:74%;background:linear-gradient(90deg,var(--blue),var(--violet))"></div></div>
+      </div>
+      <div class="fc">
+        <div class="fc-top">
+          <div class="fc-icon" style="background:rgba(197,241,53,.1)">💬</div>
+          <div><div class="fc-title">Communication</div><div class="fc-sub">Skill Score</div></div>
+        </div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:1px;background:linear-gradient(90deg,var(--lime),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">890</div>
+        <div class="score-bar"><div class="score-fill" style="width:89%;background:linear-gradient(90deg,var(--lime),var(--cyan))"></div></div>
+      </div>
+      <div class="fc">
+        <div class="fc-top">
+          <div class="fc-icon" style="background:rgba(255,77,141,.12)">📱</div>
+          <div><div class="fc-title">Digital Mktg</div><div class="fc-sub">Skill Score</div></div>
+        </div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:1px;background:linear-gradient(90deg,var(--pink),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">810</div>
+        <div class="score-bar"><div class="score-fill" style="width:81%;background:linear-gradient(90deg,var(--pink),var(--violet))"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRENDING SKILLS -->
+  <section class="sec" style="background:var(--bg2);border-top:1px solid var(--border)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Trending Now</div>
+        <h2>Skills Employers<br>Actually Want</h2>
+        <p>Based on 10,000+ real job postings. Updated weekly.</p>
+      </div>
+      <div class="skill-scroll">
+        <div class="skill-pill" onclick="goto('hub')"><span>💬</span> Communication</div>
+        <div class="skill-pill" onclick="goto('hub')"><span>🎨</span> UI/UX Design</div>
+        <div class="skill-pill" onclick="goto('hub')"><span>💻</span> Web Development</div>
+        <div class="skill-pill" onclick="goto('hub')"><span>📊</span> Data Analysis</div>
+        <div class="skill-pill" onclick="goto('hub')"><span>📱</span> Digital Marketing</div>
+        <div class="skill-pill" onclick="goto('hub')"><span>🎬</span> Video Editing</div>
+        <div class="skill-pill" onclick="goto('hub')"><span>✍️</span> Content Writing</div>
+        <div class="skill-pill" onclick="goto('hub')"><span>🤖</span> AI & Prompt Craft</div>
+        <div class="skill-pill" onclick="goto('hub')"><span>📸</span> Photography</div>
+        <div class="skill-pill" onclick="goto('hub')"><span>🧠</span> Critical Thinking</div>
+        <div class="skill-pill" onclick="goto('hub')"><span>🗣️</span> Public Speaking</div>
+        <div class="skill-pill" onclick="goto('hub')"><span>📈</span> Finance Basics</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUCCESS STORIES -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Real Stories</div>
+        <h2>Students Who<br>Made the Leap</h2>
+      </div>
+      <div class="g3">
+        <div class="card story-card">
+          <div class="story-stars">★★★★★</div>
+          <p class="story-quote">"I was a B.Com student with no real skills. SkillRise helped me build a design portfolio in 2 months. I landed a freelance gig worth ₹25,000 before finals."</p>
+          <div class="story-person">
+            <div class="story-avatar" style="background:linear-gradient(135deg,var(--blue),var(--violet))">P</div>
+            <div><div class="story-name">Priya Sharma</div><div class="story-role">Freelance Designer · Pune</div></div>
+          </div>
+          <span class="badge b-blue">Skill Score: 870</span>
+        </div>
+        <div class="card story-card">
+          <div class="story-stars">★★★★★</div>
+          <p class="story-quote">"The mock interview section prepared me better than any coaching class. I cracked my first digital marketing internship in 3 weeks. Daily challenges kept me consistent."</p>
+          <div class="story-person">
+            <div class="story-avatar" style="background:linear-gradient(135deg,var(--pink),var(--violet))">R</div>
+            <div><div class="story-name">Rahul Gupta</div><div class="story-role">Marketing Intern · Bengaluru</div></div>
+          </div>
+          <span class="badge b-pink">Skill Score: 920</span>
+        </div>
+        <div class="card story-card">
+          <div class="story-stars">★★★★★</div>
+          <p class="story-quote">"I'm a 12th grader. Everyone said coding was hard. My Skill Score in Web Dev is 780 and I have 3 portfolio projects. No degree — just real skills."</p>
+          <div class="story-person">
+            <div class="story-avatar" style="background:linear-gradient(135deg,var(--cyan),var(--blue))">A</div>
+            <div><div class="story-name">Ananya Iyer</div><div class="story-role">Junior Dev · Chennai</div></div>
+          </div>
+          <span class="badge b-cyan">Skill Score: 780</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE CHALLENGE CTA -->
+  <section class="sec-sm">
+    <div class="wrap">
+      <div class="challenge-cta">
+        <div class="orb orb-violet" style="width:300px;height:300px;top:-80px;left:-60px;filter:blur(100px)"></div>
+        <div class="orb orb-blue" style="width:250px;height:250px;bottom:-60px;right:-40px;filter:blur(90px)"></div>
+        <div style="position:relative;z-index:1">
+          <div class="eyebrow">Try for Free</div>
+          <h2>Take Your First<br>Challenge Today</h2>
+          <p>No sign-up needed. Pick a 30-minute challenge and see your Skill Score instantly.</p>
+          <div class="challenge-cta-btns">
+            <button class="btn btn-lime" onclick="goto('practice')">⚡ Daily Challenge</button>
+            <button class="btn btn-ghost" onclick="goto('discover')">🎯 Take Skill Quiz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════
+  PAGE: DISCOVER
+═══════════════════════════════════════ -->
+<div class="page" id="page-discover">
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:center">
+        <div class="eyebrow">Personalized For You</div>
+        <h2>Find Your Perfect<br>Skill Path</h2>
+        <p style="margin:0 auto">Answer 3 quick questions and we'll recommend the best skills for your goals.</p>
+      </div>
+
+      <div class="quiz-wrap">
+        <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="qpf" style="width:33%"></div></div>
+
+        <!-- Q1 -->
+        <div class="quiz-step active" id="qs1">
+          <div class="quiz-q-label">Question 1 of 3</div>
+          <div class="quiz-q">What best describes you?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="qNext(2,this)"><span class="quiz-opt-icon">🎓</span> College Student</button>
+            <button class="quiz-opt" onclick="qNext(2,this)"><span class="quiz-opt-icon">🏫</span> School Student</button>
+            <button class="quiz-opt" onclick="qNext(2,this)"><span class="quiz-opt-icon">👨‍💼</span> Working Professional</button>
+            <button class="quiz-opt" onclick="qNext(2,this)"><span class="quiz-opt-icon">🌱</span> Self-learner</button>
+          </div>
+        </div>
+        <!-- Q2 -->
+        <div class="quiz-step" id="qs2">
+          <div class="quiz-q-label">Question 2 of 3</div>
+          <div class="quiz-q">What's your biggest goal?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="qNext(3,this)"><span class="quiz-opt-icon">💰</span> Start Freelancing</button>
+            <button class="quiz-opt" onclick="qNext(3,this)"><span class="quiz-opt-icon">🏢</span> Get an Internship</button>
+            <button class="quiz-opt" onclick="qNext(3,this)"><span class="quiz-opt-icon">🚀</span> Build a Product</button>
+            <button class="quiz-opt" onclick="qNext(3,this)"><span class="quiz-opt-icon">🎨</span> Express Creativity</button>
+          </div>
+        </div>
+        <!-- Q3 -->
+        <div class="quiz-step" id="qs3">
+          <div class="quiz-q-label">Question 3 of 3</div>
+          <div class="quiz-q">Which area excites you?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="qNext(4,this)"><span class="quiz-opt-icon">🖥️</span> Tech & Coding</button>
+            <button class="quiz-opt" onclick="qNext(4,this)"><span class="quiz-opt-icon">📣</span> Marketing & Comms</button>
+            <button class="quiz-opt" onclick="qNext(4,this)"><span class="quiz-opt-icon">🎨</span> Design & Visual</button>
+            <button class="quiz-opt" onclick="qNext(4,this)"><span class="quiz-opt-icon">📝</span> Writing & Content</button>
+          </div>
+        </div>
+        <!-- Results -->
+        <div class="quiz-step" id="qs4">
+          <div style="text-align:center;margin-bottom:24px">
+            <div style="font-size:2.5rem;margin-bottom:10px">🎯</div>
+            <h3 style="font-size:1.2rem">Your Recommended Skills</h3>
+            <p style="font-size:.85rem;margin-top:6px">Based on your answers — here's your personalised learning path:</p>
+          </div>
+          <div class="reco-grid">
+            <div class="reco-card">
+              <div class="reco-icon">💬</div>
+              <div class="reco-match">95% Match</div>
+              <div class="reco-name">Communication</div>
+              <div class="reco-desc">Present ideas, lead teams, ace interviews</div>
+              <button class="btn btn-primary btn-sm" onclick="goto('hub')">Start →</button>
+            </div>
+            <div class="reco-card">
+              <div class="reco-icon">📱</div>
+              <div class="reco-match">91% Match</div>
+              <div class="reco-name">Digital Marketing</div>
+              <div class="reco-desc">SEO, ads, social media strategy</div>
+              <button class="btn btn-primary btn-sm" onclick="goto('hub')">Start →</button>
+            </div>
+            <div class="reco-card">
+              <div class="reco-icon">🎨</div>
+              <div class="reco-match">88% Match</div>
+              <div class="reco-name">Design Basics</div>
+              <div class="reco-desc">Canva, Figma, visual storytelling</div>
+              <button class="btn btn-primary btn-sm" onclick="goto('hub')">Start →</button>
+            </div>
+            <div class="reco-card">
+              <div class="reco-icon">💻</div>
+              <div class="reco-match">80% Match</div>
+              <div class="reco-name">Web Development</div>
+              <div class="reco-desc">HTML, CSS, React from scratch</div>
+              <button class="btn btn-primary btn-sm" onclick="goto('hub')">Start →</button>
+            </div>
+          </div>
+          <div style="text-align:center;margin-top:24px">
+            <button class="btn btn-ghost btn-sm" onclick="qReset()">↺ Retake Quiz</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI SUGGESTIONS -->
+      <div class="ai-box">
+        <div class="ai-header">
+          <div class="ai-pulse"></div>
+          <h3>AI Skill Advisor — Live Insights</h3>
+        </div>
+        <p style="font-size:.83rem">Based on 2025 hiring data and your profile:</p>
+        <div class="ai-suggestions">
+          <div class="ai-item">Students who pair Communication + Design earn 40% more in freelancing than single-skill learners.</div>
+          <div class="ai-item">Digital Marketing roles in India grew 67% in 2024 — high demand, low competition right now.</div>
+          <div class="ai-item">AI Prompt Crafting is the fastest-growing new skill of 2025. Starting early gives you a 12-month lead.</div>
+          <div class="ai-item">Students who complete 3+ portfolio projects get 5× more internship callbacks than those without.</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="margin-top:16px;border-color:rgba(255,255,255,.15)">Get Full AI Report ↗</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════
+  PAGE: LEARNING HUB
+═══════════════════════════════════════ -->
+<div class="page" id="page-hub">
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Learning Hub</div>
+        <h2>Learn. Practice.<br>Level Up.</h2>
+        <p>Bite-sized lessons, real tasks, and instant Skill Score feedback.</p>
+      </div>
+
+      <!-- SKILL SCORE BANNER -->
+      <div class="score-banner">
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 96 96">
+            <circle cx="48" cy="48" r="40" fill="none" stroke="#1c2540" stroke-width="8"/>
+            <circle cx="48" cy="48" r="40" fill="none" stroke="url(#sg)" stroke-width="8"
+              stroke-dasharray="251.2" stroke-dashoffset="67.8" stroke-linecap="round"
+              transform="rotate(-90 48 48)"/>
+            <defs>
+              <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3b7eff"/>
+                <stop offset="100%" stop-color="#7c4dff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="score-center">
+            <div class="score-num">740</div>
+            <div class="score-label">SCORE</div>
+          </div>
+        </div>
+        <div class="score-bars" style="flex:1;min-width:220px">
+          <h3 style="font-size:.95rem;margin-bottom:14px">Your Skill Score Breakdown</h3>
+          <div class="score-row">
+            <span class="score-row-label">Communication</span>
+            <div class="score-row-bar"><div class="score-row-fill" style="width:89%;background:linear-gradient(90deg,var(--blue),var(--violet))"></div></div>
+            <span class="score-row-val" style="color:var(--blue-lt)">890</span>
+          </div>
+          <div class="score-row">
+            <span class="score-row-label">Design</span>
+            <div class="score-row-bar"><div class="score-row-fill" style="width:74%;background:linear-gradient(90deg,var(--pink),var(--violet))"></div></div>
+            <span class="score-row-val" style="color:var(--pink)">740</span>
+          </div>
+          <div class="score-row">
+            <span class="score-row-label">Digital Mktg</span>
+            <div class="score-row-bar"><div class="score-row-fill" style="width:62%;background:linear-gradient(90deg,var(--cyan),var(--blue))"></div></div>
+            <span class="score-row-val" style="color:var(--cyan)">620</span>
+          </div>
+          <div class="score-row">
+            <span class="score-row-label">Coding</span>
+            <div class="score-row-bar"><div class="score-row-fill" style="width:45%;background:linear-gradient(90deg,var(--amber),var(--pink))"></div></div>
+            <span class="score-row-val" style="color:var(--amber)">450</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="goto('portfolio')">View Portfolio ↗</button>
+      </div>
+
+      <!-- FILTER -->
+      <div class="filter-row">
+        <button class="filt on" onclick="filterHub(this,'all')">All Skills</button>
+        <button class="filt" onclick="filterHub(this,'comm')">💬 Communication</button>
+        <button class="filt" onclick="filterHub(this,'design')">🎨 Design</button>
+        <button class="filt" onclick="filterHub(this,'mktg')">📱 Marketing</button>
+        <button class="filt" onclick="filterHub(this,'code')">💻 Coding</button>
+        <button class="filt" onclick="filterHub(this,'write')">✍️ Writing</button>
+      </div>
+
+      <div class="g3" id="hubGrid">
+        <div class="card learn-card" data-cat="comm">
+          <div class="learn-thumb" style="background:rgba(59,126,255,.12)">💬</div>
+          <div class="learn-meta"><span class="badge b-blue">Communication</span><span class="badge b-violet">8 Lessons</span></div>
+          <div class="learn-title">Public Speaking Fundamentals</div>
+          <p class="learn-desc">Overcome fear, structure your speech, and deliver with confidence and authority.</p>
+          <div class="learn-footer">
+            <button class="btn btn-primary btn-sm" onclick="goto('practice')">Continue →</button>
+            <div class="pts-pill">⚡ +120 pts</div>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:60%"></div></div>
+        </div>
+        <div class="card learn-card" data-cat="design">
+          <div class="learn-thumb" style="background:rgba(255,77,141,.1)">🎨</div>
+          <div class="learn-meta"><span class="badge b-pink">Design</span><span class="badge b-violet">12 Lessons</span></div>
+          <div class="learn-title">Canva & Figma Essentials</div>
+          <p class="learn-desc">Create stunning posters, social graphics, and UI mockups from absolute scratch.</p>
+          <div class="learn-footer">
+            <button class="btn btn-primary btn-sm" onclick="goto('practice')">Start →</button>
+            <div class="pts-pill">⚡ +180 pts</div>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:30%"></div></div>
+        </div>
+        <div class="card learn-card" data-cat="mktg">
+          <div class="learn-thumb" style="background:rgba(0,212,200,.08)">📱</div>
+          <div class="learn-meta"><span class="badge b-cyan">Marketing</span><span class="badge b-violet">10 Lessons</span></div>
+          <div class="learn-title">Social Media Marketing</div>
+          <p class="learn-desc">Grow accounts, build content calendars, and decode platform algorithms.</p>
+          <div class="learn-footer">
+            <button class="btn btn-primary btn-sm" onclick="goto('practice')">Continue →</button>
+            <div class="pts-pill">⚡ +150 pts</div>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:75%"></div></div>
+        </div>
+        <div class="card learn-card" data-cat="code">
+          <div class="learn-thumb" style="background:rgba(255,184,0,.08)">💻</div>
+          <div class="learn-meta"><span class="badge b-amber">Coding</span><span class="badge b-violet">15 Lessons</span></div>
+          <div class="learn-title">Web Dev: HTML to React</div>
+          <p class="learn-desc">Build real websites from scratch. Zero experience needed to get started.</p>
+          <div class="learn-footer">
+            <button class="btn btn-primary btn-sm" onclick="goto('practice')">Start →</button>
+            <div class="pts-pill">⚡ +250 pts</div>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:15%"></div></div>
+        </div>
+        <div class="card learn-card" data-cat="write">
+          <div class="learn-thumb" style="background:rgba(124,77,255,.1)">✍️</div>
+          <div class="learn-meta"><span class="badge b-violet">Writing</span><span class="badge b-blue">6 Lessons</span></div>
+          <div class="learn-title">Content Writing & Copywriting</div>
+          <p class="learn-desc">Write blogs, ad copy, and email sequences that actually convert readers.</p>
+          <div class="learn-footer">
+            <button class="btn btn-primary btn-sm" onclick="goto('practice')">Continue →</button>
+            <div class="pts-pill">⚡ +100 pts</div>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:45%"></div></div>
+        </div>
+        <div class="card learn-card" data-cat="comm">
+          <div class="learn-thumb" style="background:rgba(197,241,53,.07)">🎙️</div>
+          <div class="learn-meta"><span class="badge b-lime">Interview Prep</span><span class="badge b-violet">5 Lessons</span></div>
+          <div class="learn-title">Mock Interview Masterclass</div>
+          <p class="learn-desc">Practice HR, technical, and case interviews with instant AI feedback loops.</p>
+          <div class="learn-footer">
+            <button class="btn btn-primary btn-sm" onclick="goto('practice')">Try Now →</button>
+            <div class="pts-pill">⚡ +90 pts</div>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════
+  PAGE: PRACTICE ZONE
+═══════════════════════════════════════ -->
+<div class="page" id="page-practice">
+  <section class="sec">
+    <div class="wrap">
+
+      <div class="prac-header">
+        <div>
+          <div class="eyebrow">Practice Zone</div>
+          <h2>Daily Challenges &<br>Weekly Projects</h2>
+          <p>Complete challenges to earn Skill Points. Consistency is your superpower.</p>
+        </div>
+        <div class="streak-row">
+          <div class="streak-box">
+            <div class="streak-n" style="background:linear-gradient(90deg,var(--amber),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">🔥 7</div>
+            <div class="streak-l">Day Streak</div>
+          </div>
+          <div class="streak-box">
+            <div class="streak-n" style="background:linear-gradient(90deg,var(--lime),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">⚡ 1240</div>
+            <div class="streak-l">Total Points</div>
+          </div>
+          <div class="streak-box">
+            <div class="streak-n" style="background:linear-gradient(90deg,var(--violet-lt),var(--blue-lt));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">#18</div>
+            <div class="streak-l">Leaderboard</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size:1rem;margin-bottom:18px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;font-size:.75rem">Today's Challenges</h3>
+      <div class="g3" style="margin-bottom:48px">
+        <div class="card chal-card">
+          <span class="badge diff-easy">Easy</span>
+          <h3>Introduce Yourself in 60 Seconds</h3>
+          <p class="chal-desc">Record a 60-second video introducing yourself professionally. Focus on clarity, tone, and confidence.</p>
+          <div class="chal-meta">
+            <span class="timer-tag">⏱ 60 mins</span>
+            <span class="pts-tag">+80 PTS</span>
+          </div>
+          <button class="btn btn-primary btn-sm" style="margin-top:14px;width:100%;justify-content:center">Start Challenge</button>
+        </div>
+        <div class="card chal-card">
+          <span class="badge diff-med">Medium</span>
+          <h3>Design a College Event Poster</h3>
+          <p class="chal-desc">Create a poster for a fictional college tech fest using Canva. Must include event name, date, and speakers.</p>
+          <div class="chal-meta">
+            <span class="timer-tag">⏱ 90 mins</span>
+            <span class="pts-tag">+140 PTS</span>
+          </div>
+          <button class="btn btn-primary btn-sm" style="margin-top:14px;width:100%;justify-content:center">Start Challenge</button>
+        </div>
+        <div class="card chal-card">
+          <span class="badge diff-hard">Hard</span>
+          <h3>Write a Cold Email Campaign</h3>
+          <p class="chal-desc">Write 3 cold emails targeting a startup for a freelance opportunity. Include subject line, hook, and CTA.</p>
+          <div class="chal-meta">
+            <span class="timer-tag">⏱ 2 hours</span>
+            <span class="pts-tag">+200 PTS</span>
+          </div>
+          <button class="btn btn-primary btn-sm" style="margin-top:14px;width:100%;justify-content:center">Start Challenge</button>
+        </div>
+      </div>
+
+      <h3 style="font-size:.75rem;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:18px">This Week's Projects</h3>
+      <div class="g2" style="margin-bottom:48px">
+        <div class="card proj-card">
+          <div class="proj-icon-box" style="background:rgba(59,126,255,.12)">🎨</div>
+          <div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+              <span class="badge b-blue">Weekly Project</span>
+            </div>
+            <h3 style="font-size:1rem;margin-bottom:6px">Build Your Personal Brand Kit</h3>
+            <p style="font-size:.82rem;margin-bottom:14px">Create a complete brand kit: logo, color palette, social templates, and a 2-min video pitch. Upload to portfolio for +500 pts.</p>
+            <div class="tag-row">
+              <span class="badge b-blue">Design</span><span class="badge b-cyan">Branding</span><span class="badge b-violet">Communication</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+              <span class="pts-tag">+500 PTS</span>
+              <button class="btn btn-primary btn-sm" onclick="goto('portfolio')">Submit Work</button>
+            </div>
+          </div>
+        </div>
+        <div class="card proj-card">
+          <div class="proj-icon-box" style="background:rgba(0,212,200,.1)">📊</div>
+          <div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+              <span class="badge b-cyan">Weekly Project</span>
+            </div>
+            <h3 style="font-size:1rem;margin-bottom:6px">Launch a Mini Marketing Campaign</h3>
+            <p style="font-size:.82rem;margin-bottom:14px">Plan a social media campaign for a local business. Include strategy doc, 5 sample posts, hashtags, and a performance forecast.</p>
+            <div class="tag-row">
+              <span class="badge b-cyan">Marketing</span><span class="badge b-blue">Strategy</span><span class="badge b-amber">Analytics</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+              <span class="pts-tag">+450 PTS</span>
+              <button class="btn btn-primary btn-sm" onclick="goto('portfolio')">Submit Work</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOCK INTERVIEW -->
+      <div class="sec-head">
+        <div class="eyebrow">Mock Interview</div>
+        <h2>Practice Before<br>the Real Thing</h2>
+        <p>AI-powered feedback on your answers. Build confidence for every interview.</p>
+      </div>
+      <div class="g2">
+        <div class="mock-card">
+          <div class="mock-q"><div class="q-num">1</div>Tell me about yourself and why you chose your field of study.</div>
+          <textarea class="mock-ta" placeholder="Type your answer here..."></textarea>
+          <button class="btn btn-primary btn-sm" style="margin-top:12px">Get AI Feedback ✨</button>
+        </div>
+        <div class="mock-card">
+          <div class="mock-q"><div class="q-num">2</div>Describe a challenge you faced and how you overcame it.</div>
+          <textarea class="mock-ta" placeholder="Type your answer here..."></textarea>
+          <button class="btn btn-primary btn-sm" style="margin-top:12px">Get AI Feedback ✨</button>
+        </div>
+        <div class="mock-card">
+          <div class="mock-q"><div class="q-num">3</div>What skills do you bring to a team, and how do you work under pressure?</div>
+          <textarea class="mock-ta" placeholder="Type your answer here..."></textarea>
+          <button class="btn btn-primary btn-sm" style="margin-top:12px">Get AI Feedback ✨</button>
+        </div>
+        <div class="mock-card">
+          <div class="mock-q"><div class="q-num">4</div>Where do you see yourself in 5 years professionally?</div>
+          <textarea class="mock-ta" placeholder="Type your answer here..."></textarea>
+          <button class="btn btn-primary btn-sm" style="margin-top:12px">Get AI Feedback ✨</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════
+  PAGE: PORTFOLIO
+═══════════════════════════════════════ -->
+<div class="page" id="page-portfolio">
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Portfolio</div>
+        <h2>Your Work Speaks<br>Louder Than Marks</h2>
+        <p>Showcase real projects. Get discovered by employers, mentors, and collaborators.</p>
+      </div>
+
+      <div class="upload-zone" onclick="alert('Connect to backend to enable file uploads!')">
+        <div class="upload-icon">📤</div>
+        <h3>Upload Your Project</h3>
+        <p>Drag & drop or click. Supports images, PDFs, videos, and links.</p>
+        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation()">Choose File</button>
+      </div>
+
+      <div class="port-grid">
+        <div class="port-item">
+          <div class="port-thumb" style="background:rgba(59,126,255,.12)">🎨</div>
+          <div class="port-overlay">
+            <span style="font-size:1.4rem">👁</span>
+            <span>View Project</span>
+            <span class="badge b-lime">⚡ 180 pts</span>
+          </div>
+          <div class="port-info">
+            <div class="port-title">Tech Fest Poster — Infinity 2025</div>
+            <div class="tag-row"><span class="badge b-blue">Design</span><span class="badge b-cyan">Canva</span></div>
+          </div>
+        </div>
+        <div class="port-item">
+          <div class="port-thumb" style="background:rgba(255,77,141,.1)">📊</div>
+          <div class="port-overlay">
+            <span style="font-size:1.4rem">👁</span>
+            <span>View Project</span>
+            <span class="badge b-lime">⚡ 450 pts</span>
+          </div>
+          <div class="port-info">
+            <div class="port-title">Marketing Campaign — Local Café</div>
+            <div class="tag-row"><span class="badge b-pink">Marketing</span><span class="badge b-amber">Strategy</span></div>
+          </div>
+        </div>
+        <div class="port-item">
+          <div class="port-thumb" style="background:rgba(0,212,200,.08)">🌐</div>
+          <div class="port-overlay">
+            <span style="font-size:1.4rem">👁</span>
+            <span>View Project</span>
+            <span class="badge b-lime">⚡ 250 pts</span>
+          </div>
+          <div class="port-info">
+            <div class="port-title">Personal Portfolio Website</div>
+            <div class="tag-row"><span class="badge b-cyan">Web Dev</span><span class="badge b-blue">HTML/CSS</span></div>
+          </div>
+        </div>
+        <div class="port-item">
+          <div class="port-thumb" style="background:rgba(255,184,0,.08)">🎬</div>
+          <div class="port-overlay">
+            <span style="font-size:1.4rem">👁</span>
+            <span>View Project</span>
+            <span class="badge b-lime">⚡ 120 pts</span>
+          </div>
+          <div class="port-info">
+            <div class="port-title">Self-Introduction Video</div>
+            <div class="tag-row"><span class="badge b-amber">Communication</span><span class="badge b-pink">Video</span></div>
+          </div>
+        </div>
+        <div class="port-item">
+          <div class="port-thumb" style="background:rgba(124,77,255,.1)">✍️</div>
+          <div class="port-overlay">
+            <span style="font-size:1.4rem">👁</span>
+            <span>View Project</span>
+            <span class="badge b-lime">⚡ 100 pts</span>
+          </div>
+          <div class="port-info">
+            <div class="port-title">Cold Email Campaign (3-Part)</div>
+            <div class="tag-row"><span class="badge b-violet">Writing</span><span class="badge b-cyan">Marketing</span></div>
+          </div>
+        </div>
+        <div class="port-add" onclick="alert('Upload your next project!')">
+          <div class="port-add-icon">＋</div>
+          <p>Add New Project</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════
+  PAGE: OPPORTUNITIES
+═══════════════════════════════════════ -->
+<div class="page" id="page-opps">
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Opportunities</div>
+        <h2>Real Gigs.<br>Real Growth.</h2>
+        <p>Internships, freelance projects, and skill-based jobs — matched to your Skill Score.</p>
+      </div>
+
+      <div class="filter-row" style="margin-bottom:28px">
+        <button class="filt on">All</button>
+        <button class="filt">💼 Internships</button>
+        <button class="filt">🎯 Freelance</button>
+        <button class="filt">🏢 Full-time</button>
+        <button class="filt">🌍 Remote</button>
+        <button class="filt">📍 Chennai</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card opp-card">
+          <div class="opp-logo">🎨</div>
+          <div class="opp-info">
+            <div class="opp-title">UI/UX Design Intern</div>
+            <div class="opp-company">Zoho Corporation · Chennai · Remote-friendly</div>
+            <div class="opp-tags">
+              <span class="badge b-blue">Design</span><span class="badge b-cyan">Figma</span>
+              <span class="badge b-amber">3 months</span><span class="badge b-lime">Score 600+</span>
+            </div>
+          </div>
+          <div class="opp-right">
+            <div class="opp-pay">₹8K/mo</div>
+            <button class="btn btn-primary btn-sm">Apply Now</button>
+          </div>
+        </div>
+        <div class="card opp-card">
+          <div class="opp-logo">📱</div>
+          <div class="opp-info">
+            <div class="opp-title">Social Media Manager (Freelance)</div>
+            <div class="opp-company">Startup via SkillRise · Remote · Ongoing</div>
+            <div class="opp-tags">
+              <span class="badge b-pink">Marketing</span><span class="badge b-blue">Content</span>
+              <span class="badge b-cyan">Analytics</span><span class="badge b-lime">Score 500+</span>
+            </div>
+          </div>
+          <div class="opp-right">
+            <div class="opp-pay">₹15K/mo</div>
+            <button class="btn btn-primary btn-sm">Apply Now</button>
+          </div>
+        </div>
+        <div class="card opp-card">
+          <div class="opp-logo">💻</div>
+          <div class="opp-info">
+            <div class="opp-title">Junior Frontend Developer</div>
+            <div class="opp-company">Freshworks · Bengaluru · Hybrid</div>
+            <div class="opp-tags">
+              <span class="badge b-cyan">Web Dev</span><span class="badge b-blue">React</span>
+              <span class="badge b-amber">Full-time</span><span class="badge b-lime">Score 750+</span>
+            </div>
+          </div>
+          <div class="opp-right">
+            <div class="opp-pay">₹4.5L/yr</div>
+            <button class="btn btn-primary btn-sm">Apply Now</button>
+          </div>
+        </div>
+        <div class="card opp-card">
+          <div class="opp-logo">✍️</div>
+          <div class="opp-info">
+            <div class="opp-title">Content Writer (Part-time)</div>
+            <div class="opp-company">EdTech Startup · Remote · 10hrs/week</div>
+            <div class="opp-tags">
+              <span class="badge b-amber">Writing</span><span class="badge b-pink">SEO</span>
+              <span class="badge b-blue">Blogging</span><span class="badge b-lime">Score 400+</span>
+            </div>
+          </div>
+          <div class="opp-right">
+            <div class="opp-pay">₹6K/mo</div>
+            <button class="btn btn-primary btn-sm">Apply Now</button>
+          </div>
+        </div>
+        <div class="card opp-card">
+          <div class="opp-logo">🎬</div>
+          <div class="opp-info">
+            <div class="opp-title">Video Editor & Reels Creator</div>
+            <div class="opp-company">D2C Brand · Remote · Project-based</div>
+            <div class="opp-tags">
+              <span class="badge b-violet">Video</span><span class="badge b-pink">Editing</span>
+              <span class="badge b-cyan">Social Media</span><span class="badge b-lime">Score 500+</span>
+            </div>
+          </div>
+          <div class="opp-right">
+            <div class="opp-pay">₹10K/proj</div>
+            <button class="btn btn-primary btn-sm">Apply Now</button>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:32px">
+        <button class="btn btn-ghost">Load More Opportunities</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════
+  PAGE: COMMUNITY
+═══════════════════════════════════════ -->
+<div class="page" id="page-community">
+  <section class="sec">
+    <div class="wrap">
+      <div class="comm-hero">
+        <div class="eyebrow">Community</div>
+        <h2>Learn Together.<br>Grow Together.</h2>
+        <p>Join 42,000+ students discussing skills, sharing projects, and collaborating on ideas.</p>
+        <button class="btn btn-lime">Join the Community 🚀</button>
+      </div>
+
+      <div class="g2" style="align-items:start;gap:32px">
+        <!-- DISCUSSIONS -->
+        <div>
+          <h3 style="font-size:.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:18px">Trending Discussions</h3>
+          <div class="card disc-card">
+            <div class="disc-avatar" style="background:linear-gradient(135deg,var(--blue),var(--violet))">R</div>
+            <div class="disc-body">
+              <div class="disc-title">How did you get your first freelance client?</div>
+              <div class="disc-excerpt">I've been applying for 2 months with no luck. Share your stories — what actually worked?</div>
+              <div class="disc-meta"><span>💬 47 replies</span><span>❤️ 124</span><span>🔥 Trending</span></div>
+            </div>
+          </div>
+          <div class="card disc-card">
+            <div class="disc-avatar" style="background:linear-gradient(135deg,var(--pink),var(--violet))">A</div>
+            <div class="disc-body">
+              <div class="disc-title">Figma vs Canva — which should a beginner start with?</div>
+              <div class="disc-excerpt">Both are powerful but serve different purposes. Here's my take after using both for 6 months...</div>
+              <div class="disc-meta"><span>💬 31 replies</span><span>❤️ 89</span><span>📌 Pinned</span></div>
+            </div>
+          </div>
+          <div class="card disc-card">
+            <div class="disc-avatar" style="background:linear-gradient(135deg,var(--cyan),var(--blue))">M</div>
+            <div class="disc-body">
+              <div class="disc-title">Weekly Wins — Share what you built this week!</div>
+              <div class="disc-excerpt">I just finished my first client landing page! Not perfect, but I'm proud. What did everyone else accomplish?</div>
+              <div class="disc-meta"><span>💬 92 replies</span><span>❤️ 210</span><span>🎉 Weekly</span></div>
+            </div>
+          </div>
+          <div class="card disc-card">
+            <div class="disc-avatar" style="background:linear-gradient(135deg,var(--amber),var(--pink))">K</div>
+            <div class="disc-body">
+              <div class="disc-title">How to write cold emails that actually get replies?</div>
+              <div class="disc-excerpt">50+ emails sent. Open rate is okay but zero replies. What subject lines and CTAs actually work?</div>
+              <div class="disc-meta"><span>💬 28 replies</span><span>❤️ 76</span></div>
+            </div>
+          </div>
+          <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:6px">View All Discussions</button>
+        </div>
+
+        <!-- COLLABORATIONS -->
+        <div>
+          <h3 style="font-size:.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:18px">Open Collaborations</h3>
+          <div class="card collab-card">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+              <span class="badge b-blue">🔍 Looking for Team</span>
+              <span style="font-size:.72rem;color:var(--dim)">2d ago</span>
+            </div>
+            <div class="collab-title">Building a student freelancing app</div>
+            <div class="collab-desc">Need: 1 designer + 1 marketer. I handle coding. Weekend project, portfolio-worthy and free.</div>
+            <div class="collab-avatars">
+              <div class="collab-av" style="background:var(--blue)">P</div>
+              <div class="collab-av" style="background:var(--violet)">+2</div>
+            </div>
+            <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center">Join Team</button>
+          </div>
+          <div class="card collab-card">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+              <span class="badge b-pink">🎨 Creative Project</span>
+              <span style="font-size:.72rem;color:var(--dim)">5d ago</span>
+            </div>
+            <div class="collab-title">College Magazine Rebrand</div>
+            <div class="collab-desc">Looking for writers and designers to completely revamp a college publication. Great for portfolio.</div>
+            <div class="collab-avatars">
+              <div class="collab-av" style="background:var(--pink)">A</div>
+              <div class="collab-av" style="background:var(--cyan);color:#003d3a">S</div>
+              <div class="collab-av" style="background:var(--amber);color:#3d2900">+4</div>
+            </div>
+            <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center">Join Team</button>
+          </div>
+          <div class="card collab-card">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+              <span class="badge b-cyan">📊 Pro Bono</span>
+              <span style="font-size:.72rem;color:var(--dim)">1w ago</span>
+            </div>
+            <div class="collab-title">NGO Campaign — Real Work</div>
+            <div class="collab-desc">Real-world social campaign for a local NGO. All work gets credited. Deadline: 3 weeks.</div>
+            <div class="collab-avatars">
+              <div class="collab-av" style="background:var(--blue)">M</div>
+              <div class="collab-av" style="background:var(--violet)">R</div>
+              <div class="collab-av" style="background:var(--cyan);color:#003d3a">K</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" style="width:100%;justify-content:center" disabled>Team Full</button>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px">+ Post a Collaboration</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════
+  FOOTER
+═══════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#" onclick="goto('home')">Skill<span>Rise</span></a>
+      <p>Helping India's students build real skills, real portfolios, and real careers — beyond marks and memorization.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <a href="#" onclick="goto('hub')">Learning Hub</a>
+      <a href="#" onclick="goto('practice')">Practice Zone</a>
+      <a href="#" onclick="goto('practice')">Mock Interviews</a>
+      <a href="#" onclick="goto('discover')">Skill Quiz</a>
+    </div>
+    <div class="footer-col">
+      <h4>Grow</h4>
+      <a href="#" onclick="goto('portfolio')">Portfolio</a>
+      <a href="#" onclick="goto('opps')">Opportunities</a>
+      <a href="#" onclick="goto('community')">Community</a>
+      <a href="#" onclick="goto('hub')">Skill Score</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About SkillRise</a>
+      <a href="#">For Colleges</a>
+      <a href="#">For Employers</a>
+      <a href="#">Contact Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 SkillRise. Made with ❤️ for India's students.</span>
+    <span>Privacy · Terms · Sitemap</span>
+  </div>
+</footer>
+
+<script>
+/* ── NAVIGATION ── */
+const pages = ['home','discover','hub','practice','portfolio','opps','community'];
+
+function goto(id) {
+  pages.forEach(p => {
+    document.getElementById('page-'+p).classList.remove('active');
+    const nl = document.getElementById('nl-'+p);
+    if(nl) nl.classList.remove('active');
+  });
+  document.getElementById('page-'+id).classList.add('active');
+  const nl = document.getElementById('nl-'+id);
+  if(nl) nl.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── MOBILE NAV ── */
+function toggleMob() {
+  document.getElementById('mobNav').classList.toggle('open');
+}
+
+/* ── QUIZ ── */
+function qNext(step, el) {
+  document.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+  const pct = {2:'66%', 3:'100%', 4:'100%'}[step] || '33%';
+  document.getElementById('qpf').style.width = pct;
+  setTimeout(() => {
+    document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+    const t = document.getElementById('qs'+step);
+    if(t) t.classList.add('active');
+  }, 200);
+}
+function qReset() {
+  document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('qs1').classList.add('active');
+  document.getElementById('qpf').style.width = '33%';
+}
+
+/* ── HUB FILTER ── */
+function filterHub(btn, cat) {
+  document.querySelectorAll('.filter-row .filt').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('#hubGrid .card').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+/* ── OPP FILTER ── */
+document.querySelectorAll('#page-opps .filter-row .filt').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('#page-opps .filter-row .filt').forEach(b => b.classList.remove('on'));
+    this.classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
